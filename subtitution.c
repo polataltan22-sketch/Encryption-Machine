@@ -1,7 +1,11 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <string.h>
-	
+
+#define ALPHA 26
+#define MESSAGE 100
+#define DEFAULT 0
+
 void welcomeMSG(){
 	int FL_row;
 	int column;
@@ -14,7 +18,7 @@ void welcomeMSG(){
 	for(column = 0; column < 4; column++)
 	{
 		printf("| |");
-			for(row =0 ; row < 23; row++)
+			for(row = 0; row < 23; row++)
 			{
 				if(column == 1 && row == 2)
 					printf("  Encryption Machine  ");
@@ -49,7 +53,7 @@ int main()
 		int key_pos;
 	}Position;
 	Position pos;
-	pos.letter_pos = 0;
+	pos.letter_pos = DEFAULT;
 	
 	
 	
@@ -59,16 +63,16 @@ int main()
 		int cipher_len;
 	}Length;
 	Length len;
-	len.key_len = 0;
-	len.msg_len = 0;
-	len.cipher_len = 0;
+	len.key_len = DEFAULT;
+	len.msg_len = DEFAULT;
+	len.cipher_len = DEFAULT;
 	
 	
 	
 	typedef struct{
-		char key[26];
-		char msg[100];
-		char msg1[100];
+		char key[ALPHA];
+		char msg[MESSAGE];
+		char msg1[MESSAGE];
 		char option;
 	}Char;
 	Char ch;
@@ -97,13 +101,13 @@ int main()
 				scanf("\n");
 				gets(ch.key);
 				len.key_len = strlen(ch.key);
-				if(strlen(ch.key) < 26 || strlen(ch.key) > 26)
+				if(strlen(ch.key) < ALPHA || strlen(ch.key) > ALPHA)
 				{
 					printf("ERROR: Key must contain 26 characters.\n");
 					goto point;
 				}
 				else
-					for(idx.key_idx = 0; idx.key_idx < 26; idx.key_idx++)
+					for(idx.key_idx = 0; idx.key_idx < ALPHA; idx.key_idx++)
 					{
 						for(idx.prev_idx=0 ;idx.prev_idx < idx.key_idx; idx.prev_idx++)
 							if(ch.key[idx.key_idx] == ch.key[idx.prev_idx - 1] || ch.key[0] == ch.key[1])
@@ -165,7 +169,7 @@ int main()
 				    {
 				        if(isalpha(ch.msg1[pos.char_pos]))
 				        {
-				            for(pos.key_pos = 0; pos.key_pos < 26; pos.key_pos++)
+				            for(pos.key_pos = 0; pos.key_pos < ALPHA; pos.key_pos++)
 				            {
 				                if(toupper(ch.msg1[pos.char_pos]) == toupper(ch.key[pos.key_pos]))
 				                {
