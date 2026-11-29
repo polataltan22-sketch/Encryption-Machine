@@ -10,7 +10,7 @@ Encryption ([2] Encrypt message):
 Decryption ([3] Decrypt message):
 - For each letter in the cipher text, program searches the 26 character key to find its matching index and converts that index back to its original ASCII letter ('A' + index or 'a' + index).
 
-Program uses headers, functions, typedef structs, char arrays/strings, do...while and for loops, if/else and switch statements, ASCII character arithmetic, goto labels, and standard library functions (printf, scanf, gets, strlen, isalpha, isupper, tolower, toupper).I might include pointers later.
+Program uses define, headers, functions, typedef structs, char arrays/strings, do...while and for loops, if/else and switch statements, ASCII character arithmetic, goto labels, and standard library functions (printf, scanf, gets, strlen, isalpha, isupper, tolower, toupper).I might include pointers later.
 
 Example:
 
