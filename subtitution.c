@@ -1,41 +1,85 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <string.h>
-
-int main()
-{
-	int h,w,d;
-	int j,r,b,i,a = 0,s = 0;
-	int c=0, p=0,t,m;
 	
-	char key[26];
-	char msg[100];
-	char msg1[100];
-	char option;
+void welcomeMSG(){
+	int FL_row;
+	int column;
+	int row;
 	
-	for(h = 0; h < 28;h++)
+	for(FL_row = 0; FL_row < 28; FL_row++)
 		printf("=");
 	printf("\n");
-	for(w=0;w<4;w++)
+	
+	for(column = 0; column < 4; column++)
 	{
 		printf("| |");
-			for(d=0;d<23;d++)
+			for(row =0 ; row < 23; row++)
 			{
-				if(w == 1 && d == 2)
+				if(column == 1 && row == 2)
 					printf("  Encryption Machine  ");
-				else if(w == 2 && d == 2 )
+				else if(column == 2 && row == 2 )
 					printf("       Ver. 1.0       ");
-				else if(w != 2 && w != 1 && d != 20)
+				else if(column != 2 && column != 1 && row != 20)
 					printf(" ");
 			}
 		printf("| |\n");
 	}
-	for(h = 0; h < 28;h++)
+	
+	for(FL_row = 0; FL_row < 28;FL_row++)
 		printf("=");
 	printf("\n");
+}
+
+
+int main()
+{
+	typedef struct{
+		int msg_idx;
+		int key_idx;
+		int prev_idx;
+	}Index;
+	Index idx;
 	
+	
+	
+	typedef struct{
+		int letter_pos;
+		int char_pos;
+		int key_pos;
+	}Position;
+	Position pos;
+	pos.letter_pos = 0;
+	
+	
+	
+	typedef struct{
+		int key_len;
+		int msg_len;
+		int cipher_len;
+	}Length;
+	Length len;
+	len.key_len = 0;
+	len.msg_len = 0;
+	len.cipher_len = 0;
+	
+	
+	
+	typedef struct{
+		char key[26];
+		char msg[100];
+		char msg1[100];
+		char option;
+	}Char;
+	Char ch;
+	
+	
+	
+	welcomeMSG();
 	do
 	{
+		
+		
 		printf("\n****** MAIN MENU ******\n");
 		printf("[1] Enter key\n");
 		printf("[2] Encrypt message\n");
@@ -43,31 +87,31 @@ int main()
 		printf("[4] Exit\n");
 
 		printf("\nEnter your choice: ");
-		scanf(" %c", &option);
+		scanf(" %c", &ch.option);
 		
-		switch(option)
+		switch(ch.option)
 		{
 			case '1':
 				point:
 				printf("\nPlease enter the key: ");
 				scanf("\n");
-				gets(key);
-				s = strlen(key);
-				if(strlen(key) < 26 || strlen(key) > 26)
+				gets(ch.key);
+				len.key_len = strlen(ch.key);
+				if(strlen(ch.key) < 26 || strlen(ch.key) > 26)
 				{
 					printf("ERROR: Key must contain 26 characters.\n");
 					goto point;
 				}
 				else
-					for(i = 0; i < 26; i++)
+					for(idx.key_idx = 0; idx.key_idx < 26; idx.key_idx++)
 					{
-						for(r=0;r < i; r++)
-							if(key[i] == key[r - 1] || key[0] == key[1])
+						for(idx.prev_idx=0 ;idx.prev_idx < idx.key_idx; idx.prev_idx++)
+							if(ch.key[idx.key_idx] == ch.key[idx.prev_idx - 1] || ch.key[0] == ch.key[1])
 							{
 								printf("ERROR: Key must not contain repeated characters.\n");
 								goto point;
 							}
-						if(!isalpha(key[i]))
+						if(!isalpha(ch.key[idx.key_idx]))
 						{
 							printf("ERROR: Key must contain only alphabetic characters.\n");
 							goto point;
@@ -75,7 +119,7 @@ int main()
 					}
 				break;
 			case '2':
-				if(s == 0)
+				if(len.key_len == 0)
 				{
 						printf("ERROR: Please enter the key first.\n");
 						break;
@@ -83,31 +127,31 @@ int main()
 				else
 				printf("\nEnter a plain text (max 100 characters): ");
 					scanf("\n");
-					gets(msg);
-					a = strlen(msg);
-					for(b = 0; b < a; b++)
+					gets(ch.msg);
+					len.msg_len = strlen(ch.msg);
+					for(idx.msg_idx = 0; idx.msg_idx < len.msg_len; idx.msg_idx++)
 					{
-						if(isalpha(msg[b]))
+						if(isalpha(ch.msg[idx.msg_idx]))
 						{
-							if(isupper(msg[b]))
+							if(isupper(ch.msg[idx.msg_idx]))
 							{
-								msg[b] = msg[b] - 65;
-								c = msg[b];		
-								msg[b] = key[c];
+								ch.msg[idx.msg_idx] = ch.msg[idx.msg_idx] - 65;
+								pos.letter_pos = ch.msg[idx.msg_idx];		
+								ch.msg[idx.msg_idx] = ch.key[pos.letter_pos];
 							}
 							else
 							{
-								msg[b] = msg[b] - 97;
-								c = msg[b];
-								msg[b] = tolower(key[c]);
+								ch.msg[idx.msg_idx] = ch.msg[idx.msg_idx] - 97;
+								pos.letter_pos = ch.msg[idx.msg_idx];
+								ch.msg[idx.msg_idx] = tolower(ch.key[pos.letter_pos]);
 							}
 						}
 					}
-				printf("\nThe cipher text is: %s", msg);
+				printf("\nThe cipher text is: %s", ch.msg);
 				printf("\n");
 				break;
 			case '3':
-				if(s == 0)
+				if(len.key_len == 0)
 				{
 					printf("ERROR: Please enter the key first.\n");
 					break;
@@ -115,34 +159,34 @@ int main()
 				else
 				printf("\nEnter a cipher text (max 100 characters): ");
 				scanf("\n");
-				gets(msg1);
-				p = strlen(msg1);
-				for(t = 0; t < p; t++)
+				gets(ch.msg1);
+				len.cipher_len = strlen(ch.msg1);
+				for(pos.char_pos = 0; pos.char_pos < len.cipher_len; pos.char_pos++)
 				    {
-				        if(isalpha(msg1[t]))
+				        if(isalpha(ch.msg1[pos.char_pos]))
 				        {
-				            for(m = 0; m < 26; m++)
+				            for(pos.key_pos = 0; pos.key_pos < 26; pos.key_pos++)
 				            {
-				                if(toupper(msg1[t]) == toupper(key[m]))
+				                if(toupper(ch.msg1[pos.char_pos]) == toupper(ch.key[pos.key_pos]))
 				                {
-				                    if(isupper(msg1[t]))
-				                        msg1[t] = 65 + m;
+				                    if(isupper(ch.msg1[pos.char_pos]))
+				                        ch.msg1[pos.char_pos] = 65 + pos.key_pos;
 				                    else
-				                        msg1[t] = 97 + m;
+				                        ch.msg1[pos.char_pos] = 97 + pos.key_pos;
 				                    break;
 				                }
 				            }
 				        }            
 				    }
-				printf("\nThe plain text is: %s", msg1);
+				printf("\nThe plain text is: %s", ch.msg1);
 				printf("\n");
 				break;
 			default:
 				printf("\nExiting program...");
 				return 0;				
 		}
-		
-	}while(option != 4);
+	
+	}while(ch.option != 4);
 	
 	return 0;
 }
